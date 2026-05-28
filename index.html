@@ -1,1 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Registro Inmobiliario | Barrio Digital</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:'Montserrat',sans-serif;
+background:linear-gradient(135deg,#050505,#111);
+color:white;
+padding:60px 8%;
+}
+
+.form-box{
+max-width:900px;
+margin:auto;
+background:rgba(0,0,0,.75);
+border:1px solid rgba(212,175,55,.25);
+border-radius:35px;
+padding:50px;
+box-shadow:0 25px 80px rgba(0,0,0,.55);
+}
+
+h1{
+font-family:'Playfair Display',serif;
+font-size:48px;
+color:#d4af37;
+text-align:center;
+margin-bottom:15px;
+}
+
+.subtitle{
+text-align:center;
+color:#ddd;
+line-height:1.8;
+margin-bottom:40px;
+}
+
+form{
+display:grid;
+gap:18px;
+}
+
+input, select, textarea{
+width:100%;
+padding:16px;
+border-radius:14px;
+border:1px solid rgba(212,175,55,.22);
+background:#151515;
+color:white;
+font-size:15px;
+outline:none;
+}
+
+textarea{
+min-height:130px;
+resize:vertical;
+}
+
+select{
+cursor:pointer;
+}
+
+button{
+padding:18px;
+border:none;
+border-radius:40px;
+background:#d4af37;
+color:#000;
+font-weight:800;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:white;
+transform:translateY(-3px);
+}
+
+.note{
+font-size:14px;
+color:#aaa;
+line-height:1.7;
+text-align:center;
+margin-top:25px;
+}
+
+@media(max-width:700px){
+body{padding:35px 5%}
+.form-box{padding:32px 22px}
+h1{font-size:34px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+
+<h1>Registro Inmobiliario</h1>
+
+<p class="subtitle">
+Completa esta información para solicitar tu presupuesto o integrarte a Barrio Digital Inmobiliario.
+</p>
+
+<form id="formInmobiliario">
+
+<input type="text" name="inmobiliaria" placeholder="Nombre de inmobiliaria / asesor" required>
+
+<input type="text" name="representante" placeholder="Nombre del representante" required>
+
+<input type="text" name="telefono" placeholder="Teléfono oficina">
+
+<input type="text" name="celular" placeholder="Celular / WhatsApp" required>
+
+<input type="email" name="correo" placeholder="Correo electrónico" required>
+
+<input type="text" name="ubicacion" placeholder="Ciudad o zona de atención">
+
+<input type="text" name="pagina" placeholder="Página web, Facebook o Instagram">
+
+<select name="necesidad" required>
+<option value="">¿Qué necesitas? ▼</option>
+<option>Perfil inmobiliario</option>
+<option>Página web premium</option>
+<option>Catálogo digital</option>
+<option>Integrarme al marketplace</option>
+<option>Paquete completo</option>
+</select>
+
+<input type="text" name="presupuesto" placeholder="Presupuesto aproximado">
+
+<textarea name="comentarios" placeholder="Comentarios adicionales: cuéntanos qué necesitas, cuántas propiedades manejas o qué objetivo buscas..." required></textarea>
+
+<button type="button" onclick="enviarWhatsApp()">
+Pedir presupuesto por WhatsApp
+</button>
+
+</form>
+
+<p class="note">
+Después de enviar la solicitud, podrás mandar logotipo, fotos y propiedades por WhatsApp.
+</p>
+
+</div>
+
+<script>
+function enviarWhatsApp(){
+
+const form = document.getElementById('formInmobiliario');
+
+const texto = `Hola Rodrigo, quiero solicitar información para Barrio Digital Inmobiliario.
+
+*Nombre inmobiliaria / asesor:* ${form.inmobiliaria.value}
+
+*Representante:* ${form.representante.value}
+
+*Teléfono oficina:* ${form.telefono.value}
+
+*Celular / WhatsApp:* ${form.celular.value}
+
+*Correo:* ${form.correo.value}
+
+*Ciudad o zona:* ${form.ubicacion.value}
+
+*Página web / Facebook / Instagram:* ${form.pagina.value}
+
+*Necesito:* ${form.necesidad.value}
+
+*Presupuesto aproximado:* ${form.presupuesto.value}
+
+*Comentarios:* ${form.comentarios.value}`;
+
+const url = `https://wa.me/523221340289?text=${encodeURIComponent(texto)}`;
+
+window.open(url,'_blank');
+
+}
+
+</script>
+
+</body>
+</html>
